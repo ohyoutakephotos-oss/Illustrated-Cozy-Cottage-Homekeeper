@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#34483b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Homekeeper">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>The Cozy Cottage Homekeeper</title>
+<style>
+:root{--forest:#34483b;--moss:#687d65;--sage:#dfe7d9;--cream:#f8f5ec;--paper:#fffdf7;--rose:#b77f7b;--lav:#aaa0bd;--ink:#30382f;--muted:#74796f;--line:#e5e1d5;--gold:#c2a66a}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 Georgia,serif}
+header{position:relative;overflow:hidden;background:linear-gradient(135deg,#263c32,#526b55);color:#fff;padding:28px 20px 24px;border-radius:0 0 28px 28px;min-height:230px}
+.hero-art{display:block;width:min(100%,560px);height:auto;max-height:190px;object-fit:contain;object-position:center;margin:12px auto -5px;filter:drop-shadow(0 8px 12px #18291d35)}
+.hero-copy{position:relative;z-index:1}
+.hero-note{font:11px Arial,sans-serif;letter-spacing:.08em;color:#e4e9dc;margin-top:10px;opacity:.9}
+header .eyebrow{letter-spacing:.18em;text-transform:uppercase;font:11px Arial,sans-serif;color:#e4e9dc}
+h1{font-size:clamp(27px,7vw,40px);font-weight:normal;margin:8px 0 4px;line-height:1.08}
+header p{margin:8px 0 0;color:#e9eadf;font-size:15px}
+.wrap{max-width:960px;margin:auto;padding:0 16px 40px}
+nav{display:flex;gap:8px;overflow:auto;padding:14px 0 10px;position:sticky;top:0;background:var(--cream);z-index:4}
+nav button{white-space:nowrap;border:1px solid var(--line);border-radius:999px;background:var(--paper);padding:9px 14px;color:var(--forest);font:13px Arial}
+nav button.active{background:var(--forest);color:white;border-color:var(--forest)}
+main{padding-top:10px}.intro{color:var(--muted);margin:0 0 16px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:13px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:0 3px 12px #3546330a}
+.card h2{font-size:20px;font-weight:normal;color:var(--forest);margin:0 0 5px}
+.card h3{font-size:17px;font-weight:normal;color:var(--forest);margin:0 0 8px}
+.small{font:12px Arial,sans-serif;color:var(--muted)}
+.task{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-top:1px solid #eeece4}
+.task input{accent-color:var(--moss);width:18px;height:18px;margin-top:2px;flex-shrink:0}
+.task label{flex:1}.task input:checked+label{text-decoration:line-through;color:#92968b}
+.progress{height:7px;background:#e9e9df;border-radius:20px;overflow:hidden;margin:10px 0 14px}
+.progress span{display:block;height:100%;background:var(--moss);width:0;transition:width .2s}
+.pill{display:inline-block;background:var(--sage);color:var(--forest);padding:4px 9px;border-radius:99px;font:11px Arial}
+button,.btn{cursor:pointer} .action{border:0;background:var(--forest);color:white;padding:10px 14px;border-radius:11px;font:13px Arial}
+.secondary{background:var(--sage);color:var(--forest)}.danger{background:#f4e4e1;color:#754b48}
+input[type=text],input[type=date],select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:#fffefa;font:14px Arial;color:var(--ink);margin:5px 0 10px}
+textarea{min-height:76px;resize:vertical}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.empty{color:var(--muted);font-style:italic;padding:12px 0}
+.maintenance{border-top:1px solid var(--line);padding:12px 0}.maintenance strong{color:var(--forest)}
+.reward-stat{background:#eef1e8;border-radius:14px;padding:13px}.reward-stat strong{display:block;font-size:25px;color:var(--forest);font-weight:normal}
+.reward-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.reward-item{border:1px solid var(--line);border-radius:14px;padding:13px;background:#fffefa}
+.reward-item h3{margin:0 0 5px}.badge{display:inline-block;border-radius:99px;background:#e8eadf;padding:4px 9px;font:11px Arial;color:var(--forest)}
+.day-task{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.day-task input{accent-color:var(--moss);width:18px;height:18px;margin-top:3px}
+.day-task label{flex:1}
+.notice{background:#f1eee3;border-radius:12px;padding:12px;color:#59634f;font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:24px 0}
+@media(min-width:700px){header{padding:36px max(24px,calc((100vw - 920px)/2)) 30px}.wrap{padding-left:24px;padding-right:24px}}
+</style>
+</head>
+<body>
+<header><div class="hero-copy"><div class="eyebrow">A gentle guide to caring for home</div><h1>The Cozy Cottage<br>Homekeeper</h1><p>Small rhythms, softer resets, and a home that feels cared for.</p><div class="hero-note">✦ TEND GENTLY · GROW SLOWLY · MAKE A HOME ✦</div></div><img class="hero-art" src="cottage-garden.svg" alt="An illustrated little cottage tucked among ferns and flowers"></header>
+<div class="wrap">
+<nav id="nav">
+<button class="active" data-page="today">Today</button><button data-page="weekly">Weekly rhythm</button><button data-page="monthly">Monthly</button><button data-page="seasonal">Seasonal & yearly</button><button data-page="declutter">30-day declutter</button><button data-page="rewards">My rewards</button><button data-page="care">Home care log</button>
+</nav>
+<main id="app"></main>
+<footer>Made for slow, steady homekeeping · Your homekeeping journey stays in this browser on this device.</footer>
+</div>
+<script>
+const daily = [
+["Kitchen","Load or unload dishwasher","Wipe counters and stovetop","Quick sink rinse","Put away food and obvious clutter"],
+["Living spaces","10-minute tidy of shared spaces","Gather cups, dishes, and rubbish","Reset cushions and blankets"],
+["Bathroom","Wipe sink and faucet","Quick toilet check","Hang towels to dry"],
+["Laundry & home","One small laundry step (if needed)","Check floors for obvious crumbs or mess"],
+["Pets & plants","Refresh cat water and food area","Scoop litter","Check fish and feed as scheduled","Check plants for thirsty soil"]
+];
+const weekly = [
+["Monday · Kitchen","Clean sink and faucet","Wipe appliance fronts","Sweep and mop kitchen floor","Check fridge for leftovers"],
+["Tuesday · Bathroom","Clean toilet and bath/shower","Wipe mirrors and counters","Replace towels","Empty bathroom bin"],
+["Wednesday · Living spaces","Dust reachable surfaces","Vacuum rugs and floors","Reset sunroom and playroom"],
+["Thursday · Bedrooms","Change bed linens","Dust nightstands","Vacuum or sweep floors"],
+["Friday · Floors & finishing","Vacuum main areas","Mop hard floors","Empty household bins"],
+["Weekend · Flexible reset","Catch up on one missed room","Choose one small declutter","Restock household essentials"]
+];
+const monthly = [
+["Kitchen & utility","Clean microwave and small appliances","Wipe cabinet fronts and handles","Clean fridge shelves and drawers","Run a washing-machine cleaning cycle (if applicable)"],
+["Whole home","Dust vents, fans, and light fixtures","Wipe doors, switches, and baseboards","Vacuum under sofa cushions","Wash throws or cushion covers as needed"],
+["Soft furnishings","Wash bath mats and shower curtain liner","Clean windows and mirrors","Vacuum mattress and rotate if appropriate"],
+["Family spaces","Sort one toy or book category","Reset sunroom/playroom storage","Check supplies and donate outgrown items"]
+];
+const seasonal = [
+["Spring","Wash windows and screens","Deep-clean fridge and pantry","Check exterior drainage and gutters","Inspect caulking around sinks and tubs"],
+["Summer","Clean outdoor furniture","Check weatherstripping and screens","Inspect under sinks for leaks","Dust ceiling fans and vents"],
+["Autumn","Clean oven and range hood filter","Check smoke and carbon-monoxide alarms","Prepare entryway for wet weather","Inspect heating system / schedule service"],
+["Winter","Check for drafts around doors and windows","Clean dryer lint trap and vent path","Review emergency supplies","Check pipes in cold areas"]
+];
+let page="today";
+const key="cozy-homekeeper-v1";
+let state=JSON.parse(localStorage.getItem(key)||'{"checks":{},"records":[]}');
+state.checks ||= {}; state.records ||= []; state.awarded ||= {}; state.activity ||= [];
+state.points ||= {lifetime:0,spendable:0}; state.redeemed ||= [];
+state.customRewards ||= []; state.achievements ||= {}; state.declutter ||= {};
+state.streak ||= {lastDate:"",activeDays:[]};
+function save(){localStorage.setItem(key,JSON.stringify(state))}
+function taskList(items, prefix){
+ return items.map((t,i)=>`<div class="task"><input type="checkbox" data-check="${prefix}-${i}" ${state.checks[prefix+"-"+i]?"checked":""}><label>${t}</label></div>`).join("");
+}
+function sectionCards(groups,prefix){return `<div class="grid">${groups.map((g,i)=>`<section class="card"><h3>${g[0]}</h3>${taskList(g.slice(1),prefix+"-"+i)}</section>`).join("")}</div>`}
+function progress(){let vals=Object.values(state.checks),done=vals.filter(Boolean).length;return `<div class="card"><div style="display:flex;justify-content:space-between"><strong>Little by little</strong><span class="small">${done} checked off</span></div><div class="progress"><span style="width:${Math.min(100,done/Math.max(1,done+5)*100)}%"></span></div><span class="small">A few small things count. You don't have to do it all today.</span></div>`}
+
+const declutterDays = [
+["Day 1 · Entryway","Clear shoes, bags, and coats that don't belong there."],
+["Day 2 · Kitchen counters","Remove anything that doesn't need to live on the counters."],
+["Day 3 · Junk drawer","Sort, discard, and return useful items to their homes."],
+["Day 4 · Refrigerator","Check expired food and wipe one shelf or drawer."],
+["Day 5 · Pantry","Choose one shelf or food category to sort."],
+["Day 6 · Mugs and water bottles","Keep the ones you use; donate or recycle extras."],
+["Day 7 · Paper pile","Sort mail, school papers, and loose documents."],
+["Day 8 · Living room surfaces","Clear side tables, coffee table, and visible surfaces."],
+["Day 9 · Books","Review books, magazines, and manuals."],
+["Day 10 · TV and media area","Tidy remotes, cords, games, and accessories."],
+["Day 11 · Toys","Choose one toy category or small bin to edit."],
+["Day 12 · Sunroom / playroom","Clear one shelf, basket, or play zone."],
+["Day 13 · Linens","Sort towels, sheets, and blankets; keep useful sets."],
+["Day 14 · Bathroom products","Discard empty or expired products and simplify one drawer."],
+["Day 15 · Makeup and personal care","Edit one category of products and tools."],
+["Day 16 · Clothing","Choose one small clothing category to review."],
+["Day 17 · Shoes and accessories","Sort shoes, bags, scarves, and accessories."],
+["Day 18 · Bedroom surfaces","Clear nightstands, dresser tops, and the floor."],
+["Day 19 · Closet floor","Return items to their homes and remove what no longer belongs."],
+["Day 20 · Laundry area","Sort supplies and remove empty containers or unused items."],
+["Day 21 · Cleaning supplies","Group products, check what you have, and discard empty containers safely."],
+["Day 22 · Home office / paperwork","Sort one small stack, folder, or supply area."],
+["Day 23 · Digital clutter","Delete a handful of screenshots, downloads, or unused apps."],
+["Day 24 · Pet supplies","Organize food, toys, grooming items, and supplies."],
+["Day 25 · Seasonal items","Review one seasonal or holiday storage category."],
+["Day 26 · Storage basket or bin","Choose one container only; don't empty the whole storage area."],
+["Day 27 · Sentimental items","Choose a small group to organize. No pressure to discard keepsakes."],
+["Day 28 · Donations","Gather donations and put them by the door or in the car."],
+["Day 29 · The forgotten corner","Choose one small spot that has been bothering you."],
+["Day 30 · Celebrate and reset","Walk through your home, notice the difference, and choose what to maintain."]
+];
+const rewardCatalog = [
+["A slow tea or coffee break",50,"☕"],["An evening off from chores",100,"🕯️"],
+["A bookstore visit",150,"📚"],["Fresh flowers for home",200,"🌷"],
+["A special treat or pastry",75,"🍰"],["A cozy movie night",100,"🎬"]
+];
+function periodFor(prefix){
+ const d=new Date(), date=d.toISOString().slice(0,10);
+ if(prefix.startsWith("daily")) return date;
+ if(prefix.startsWith("weekly")){const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return x.toISOString().slice(0,10);}
+ if(prefix.startsWith("monthly")) return date.slice(0,7);
+ if(prefix.startsWith("seasonal")) return date.slice(0,4)+"-"+Math.floor(d.getMonth()/3);
+ if(prefix.startsWith("yearly")) return date.slice(0,4);
+ if(prefix.startsWith("declutter")) return "challenge";
+ return date;
+}
+function pointsFor(prefix){
+ if(prefix.startsWith("daily")) return 5;
+ if(prefix.startsWith("weekly")) return 10;
+ if(prefix.startsWith("monthly")) return 15;
+ if(prefix.startsWith("seasonal")) return 20;
+ if(prefix.startsWith("yearly")) return 25;
+ if(prefix.startsWith("declutter")) return 15;
+ return 10;
+}
+function awardTask(taskKey){
+ const prefix=taskKey.split("-")[0], period=periodFor(prefix), awardKey=taskKey+"@"+period;
+ if(state.awarded[awardKey]) return;
+ const pts=pointsFor(prefix); state.awarded[awardKey]=true;
+ state.points.lifetime+=pts; state.points.spendable+=pts;
+ const today=new Date().toISOString().slice(0,10);
+ state.activity.unshift({date:today,task:taskKey,points:pts,label:"Completed a homekeeping task"});
+ state.activity=state.activity.slice(0,100);
+ const days=state.streak.activeDays||[];
+ if(!days.includes(today)) days.push(today);
+ state.streak.activeDays=days.slice(-90); state.streak.lastDate=today;
+ checkAchievements();
+}
+function levelInfo(){
+ const n=state.points.lifetime;
+ if(n>=1000)return ["Keeper of the Home","🏡",1000];
+ if(n>=600)return ["Hearth Keeper","🕯️",600];
+ if(n>=300)return ["Garden Keeper","🌿",300];
+ if(n>=100)return ["Little Homemaker","🪴",100];
+ return ["Seedling","🌱",0];
+}
+function checkAchievements(){
+ const total=Object.keys(state.awarded).length;
+ const days=(state.streak.activeDays||[]).length;
+ const keys=Object.keys(state.checks).filter(k=>state.checks[k]);
+ const defs=[
+ ["first","First Little Step",total>=1,"Complete your first homekeeping task.","🌱"],
+ ["ten","Little by Little",total>=10,"Complete 10 activities.","✨"],
+ ["thirty","A Month of Care",total>=30,"Complete 30 activities.","🌷"],
+ ["seven","Consistency Blooms",days>=7,"Show up on 7 different days.","🌿"],
+ ["declutter","Fresh Start",Object.keys(state.declutter).filter(k=>state.declutter[k]).length>=1,"Complete your first decluttering day.","🍃"],
+ ["kitchen","Cozy Kitchen",keys.filter(k=>k.includes("daily-0")||k.includes("weekly-0")||k.includes("monthly-0")).length>=10,"Complete 10 kitchen checklist tasks.","🍵"]
+ ];
+ defs.forEach(([id,name,ok,desc,icon])=>{if(ok&&!state.achievements[id]){state.achievements[id]={name,desc,icon,date:new Date().toISOString().slice(0,10)};}});
+}
+function streakCount(){
+ const set=new Set(state.streak.activeDays||[]);let d=new Date(),n=0;
+ while(set.has(d.toISOString().slice(0,10))){n++;d.setDate(d.getDate()-1);}
+ return n;
+}
+function rewardPage(){
+ checkAchievements();
+ const [level,emoji,base]=levelInfo();
+ const next=base===0?100:base===100?300:base===300?600:base===600?1000:1000;
+ const pct=base===1000?100:Math.min(100,Math.round((state.points.lifetime-base)/(next-base)*100));
+ const custom=state.customRewards.map((r,i)=>({...r,index:i,custom:true}));
+ const catalog=rewardCatalog.map((r,i)=>({name:r[0],cost:r[1],icon:r[2],index:i,custom:false}));
+ const rewards=[...catalog,...custom];
+ return `<p class="intro">A little care goes a long way. Every small act counts, and you can always begin again.</p>
+ <section class="card"><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr))">
+ <div class="reward-stat"><span class="small">LIFETIME POINTS</span><strong>${state.points.lifetime} ✨</strong></div>
+ <div class="reward-stat"><span class="small">AVAILABLE TO SPEND</span><strong>${state.points.spendable} 🌼</strong></div>
+ <div class="reward-stat"><span class="small">CURRENT STREAK</span><strong>${streakCount()} days 🌿</strong></div></div>
+ <h2 style="margin-top:18px">${emoji} ${level}</h2><div class="progress"><span style="width:${pct}%"></span></div>
+ <p class="small">${base>=1000?"You've reached the highest homekeeper level!":(next-state.points.lifetime)+" points until your next level."}</p>
+ <p class="notice">Gentle streaks: active days are celebrated, but missed days never erase points, levels, or achievements.</p></section>
+ <section class="card" style="margin-top:14px"><h2>🌷 The Reward Shop</h2><p class="small">Redeem available points for something lovely. Lifetime points and your level never go down.</p><div class="reward-grid">${rewards.map(r=>`<div class="reward-item"><div style="font-size:25px">${esc(r.icon||"🎁")}</div><h3>${esc(r.name)}</h3><strong>${r.cost} points</strong><p><button class="action ${state.points.spendable<r.cost?"secondary":""}" data-redeem="${r.custom?"c":"b"}-${r.index}" ${state.points.spendable<r.cost?"disabled":""}>Redeem</button></p></div>`).join("")}</div>
+ <h3 style="margin-top:20px">Create your own reward</h3><form id="rewardForm"><label class="small">Reward name</label><input name="name" type="text" placeholder="e.g. New houseplant" required><div class="formrow"><div><label class="small">Point cost</label><input name="cost" type="number" min="1" max="10000" value="100" required></div><div><label class="small">Icon (optional)</label><input name="icon" type="text" placeholder="🎁" maxlength="4"></div></div><button class="action" type="submit">Add my reward</button></form></section>
+ <section class="card" style="margin-top:14px"><h2>🏅 Achievements</h2>${Object.keys(state.achievements).length?Object.values(state.achievements).map(a=>`<div class="maintenance"><strong>${esc(a.icon)} ${esc(a.name)}</strong><div class="small">${esc(a.desc)} · Earned ${esc(a.date)}</div></div>`).join(""):'<p class="empty">Your first badge is waiting. Every little task brings you closer.</p>'}</section>
+ <section class="card" style="margin-top:14px"><h2>✨ Recent activity</h2>${state.activity.length?state.activity.slice(0,12).map(a=>`<div class="maintenance"><strong>+${a.points} points</strong><div class="small">${esc(a.date)} · ${esc(a.label)}</div></div>`).join(""):'<p class="empty">Your homekeeping victories will appear here.</p>'}</section>
+ <section class="card" style="margin-top:14px"><h2>🎁 Redeemed rewards</h2>${state.redeemed.length?state.redeemed.slice().reverse().map(r=>`<div class="maintenance"><strong>${esc(r.name)}</strong><div class="small">${r.cost} points · ${esc(r.date)}</div></div>`).join(""):'<p class="empty">Your treats and little celebrations will be listed here.</p>'}</section>`;
+}
+
+function render(){
+ const app=document.getElementById("app");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+ if(page==="today")app.innerHTML=`<p class="intro">A short, forgiving daily reset. Pick what helps; leave the rest for another day.</p>${progress()}<br>${sectionCards(daily,"daily")}<p><button class="action secondary" id="reset">Reset today's checklist</button></p>`;
+ if(page==="weekly")app.innerHTML=`<p class="intro">A light room-by-room rhythm. Swap days whenever life needs you to.</p>${sectionCards(weekly,"weekly")}`;
+ if(page==="monthly")app.innerHTML=`<p class="intro">Choose one or two tasks each week rather than turning this into a marathon.</p>${sectionCards(monthly,"monthly")}`;
+ if(page==="seasonal")app.innerHTML=`<p class="intro">Seasonal care and annual reminders. Add dates or notes in the home care log.</p>${sectionCards(seasonal,"seasonal")}<section class="card" style="margin-top:14px"><h2>Yearly home check-in</h2>${taskList(["Review smoke and carbon-monoxide alarm dates","Check fire extinguisher pressure and expiry","Review appliance manuals and warranty details","Inspect roof, gutters, and visible exterior areas","Review plumbing for slow leaks or corrosion","Schedule HVAC maintenance as recommended","Check window and door seals","Review emergency contacts and supplies"],"yearly")}</section>`;
+ if(page==="declutter")app.innerHTML=`<p class="intro">Thirty small steps toward a lighter home. Aim for 15–30 minutes, or stop sooner. Move at your own pace; missed days do not need catching up.</p><section class="card"><div style="display:flex;justify-content:space-between"><strong>Your decluttering journey</strong><span class="small">${Object.values(state.declutter).filter(Boolean).length} / 30 complete</span></div><div class="progress"><span style="width:${Object.values(state.declutter).filter(Boolean).length/30*100}%"></span></div><p class="notice">One small area at a time. Keep, donate, recycle, or discard thoughtfully. Sentimental items are never a requirement.</p></section><div class="grid" style="margin-top:14px">${declutterDays.map((d,i)=>`<section class="card"><div class="day-task"><input type="checkbox" data-declutter="${i}" ${state.declutter[i]?"checked":""}><label><strong>${d[0]}</strong><div class="small">${d[1]}</div><span class="badge">+15 points</span></label></div></section>`).join("")}</div>`;
+ if(page==="rewards")app.innerHTML=rewardPage();
+ if(page==="care")app.innerHTML=`<p class="intro">Keep track of the little things that keep a home running. This log is saved in this browser.</p><section class="card"><h2>Add a home-care reminder</h2><form id="recordForm"><label class="small">Item or task</label><input name="item" type="text" placeholder="e.g. HVAC filter" required><div class="formrow"><div><label class="small">How often</label><select name="frequency"><option>Monthly</option><option>Every 3 months</option><option>Every 6 months</option><option>Yearly</option><option>As needed</option></select></div><div><label class="small">Next due</label><input name="due" type="date"></div></div><label class="small">Notes</label><textarea name="notes" placeholder="Size, model, where to find it, etc."></textarea><button class="action" type="submit">Add reminder</button></form></section><section class="card" style="margin-top:14px"><h2>Your home-care list</h2><div id="records">${state.records.length?state.records.map((r,i)=>`<div class="maintenance"><strong>${esc(r.item)}</strong> <span class="pill">${esc(r.frequency)}</span><div class="small">${r.due?"Next due: "+esc(r.due):"No date set"}${r.notes?" · "+esc(r.notes):""}</div><p><button class="action secondary" data-serviced="${i}">Mark serviced</button> <button class="action danger" data-delete="${i}">Delete</button></p></div>`).join(""):'<p class="empty">Nothing here yet. Add a reminder above when you are ready.</p>'}</div></section><section class="card" style="margin-top:14px"><h3>Back up your homekeeper</h3><p class="small">Export a copy of your checklists and home-care reminders, or restore a previous backup.</p><button class="action secondary" id="export">Export backup</button> <label class="action secondary" style="display:inline-block">Import backup<input id="import" type="file" accept="application/json" hidden></label></section>`;
+ document.querySelectorAll("[data-check]").forEach(el=>el.addEventListener("change",()=>{state.checks[el.dataset.check]=el.checked;if(el.checked)awardTask(el.dataset.check);checkAchievements();save();render()}));
+ document.querySelectorAll("[data-declutter]").forEach(el=>el.addEventListener("change",()=>{state.declutter[el.dataset.declutter]=el.checked;if(el.checked)awardTask("declutter-"+el.dataset.declutter);checkAchievements();save();render()}));
+ document.querySelectorAll("[data-redeem]").forEach(b=>b.onclick=()=>{let [kind,idx]=b.dataset.redeem.split("-");idx=+idx;let r=kind==="c"?state.customRewards[idx]:{name:rewardCatalog[idx][0],cost:rewardCatalog[idx][1],icon:rewardCatalog[idx][2]};if(!r||state.points.spendable<r.cost)return;state.points.spendable-=r.cost;state.redeemed.push({name:r.name,cost:r.cost,date:new Date().toISOString().slice(0,10)});save();render()});
+ const rf=document.getElementById("rewardForm");if(rf)rf.onsubmit=e=>{e.preventDefault();let f=new FormData(rf);state.customRewards.push({name:String(f.get("name")).trim(),cost:Math.max(1,Number(f.get("cost"))||1),icon:String(f.get("icon")||"🎁")});save();render()};
+ const reset=document.getElementById("reset");if(reset)reset.onclick=()=>{Object.keys(state.checks).filter(k=>k.startsWith("daily-")).forEach(k=>delete state.checks[k]);save();render()};
+ const form=document.getElementById("recordForm");if(form)form.onsubmit=e=>{e.preventDefault();let f=new FormData(form);state.records.push(Object.fromEntries(f.entries()));save();render()};
+ document.querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>{state.records.splice(+b.dataset.delete,1);save();render()});
+ document.querySelectorAll("[data-serviced]").forEach(b=>b.onclick=()=>{let r=state.records[+b.dataset.serviced];r.lastServiced=new Date().toISOString().slice(0,10);r.due="";r.notes=(r.notes? r.notes+" · ":"")+"Last serviced "+r.lastServiced;awardTask("maintenance-"+i);save();render()});
+ const ex=document.getElementById("export");if(ex)ex.onclick=()=>{let blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="homekeeper-backup.json";a.click();URL.revokeObjectURL(a.href)};
+ const im=document.getElementById("import");if(im)im.onchange=async()=>{try{let d=JSON.parse(await im.files[0].text());if(!d.checks||!Array.isArray(d.records))throw 0;state=d;state.checks ||= {};state.records ||= [];state.awarded ||= {};state.activity ||= [];state.points ||= {lifetime:0,spendable:0};state.redeemed ||= [];state.customRewards ||= [];state.achievements ||= {};state.declutter ||= {};state.streak ||= {lastDate:"",activeDays:[]};save();render()}catch(e){alert("That backup could not be read.")}};
+}
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{page=b.dataset.page;render()});
+render();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body></html>
